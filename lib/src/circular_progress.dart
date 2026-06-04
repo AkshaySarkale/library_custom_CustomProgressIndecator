@@ -2,7 +2,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'success_burst.dart';
 
-class CircularProgress extends StatefulWidget {
+class CustomCircularProgress extends StatefulWidget {
   final double? value;
   final Color? backgroundColor;
   final Color? color;
@@ -18,7 +18,7 @@ class CircularProgress extends StatefulWidget {
   final bool orbiting;
   final bool showSuccessBurst;
 
-  const CircularProgress({
+  const CustomCircularProgress({
     super.key,
     this.value,
     this.backgroundColor,
@@ -37,10 +37,10 @@ class CircularProgress extends StatefulWidget {
   });
 
   @override
-  State<CircularProgress> createState() => _CircularProgressState();
+  State<CustomCircularProgress> createState() => _CustomCircularProgressState();
 }
 
-class _CircularProgressState extends State<CircularProgress>
+class _CustomCircularProgressState extends State<CustomCircularProgress>
     with TickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<double> _animation;
@@ -68,7 +68,7 @@ class _CircularProgressState extends State<CircularProgress>
   }
 
   @override
-  void didUpdateWidget(CircularProgress oldWidget) {
+  void didUpdateWidget(CustomCircularProgress oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (widget.value != oldWidget.value) {
       final double beginValue = _animation.value;

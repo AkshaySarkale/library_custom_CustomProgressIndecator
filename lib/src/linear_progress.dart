@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'success_burst.dart';
 
-class LinearProgress extends StatefulWidget {
+class CustomLinearProgress extends StatefulWidget {
   final double? value;
   final Color? backgroundColor;
   final Color? color;
@@ -16,7 +16,7 @@ class LinearProgress extends StatefulWidget {
   final Duration animationDuration;
   final bool showSuccessBurst;
 
-  const LinearProgress({
+  const CustomLinearProgress({
     super.key,
     this.value,
     this.backgroundColor,
@@ -34,10 +34,10 @@ class LinearProgress extends StatefulWidget {
   });
 
   @override
-  State<LinearProgress> createState() => _LinearProgressState();
+  State<CustomLinearProgress> createState() => _CustomLinearProgressState();
 }
 
-class _LinearProgressState extends State<LinearProgress>
+class _CustomLinearProgressState extends State<CustomLinearProgress>
     with TickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<double> _animation;
@@ -65,7 +65,7 @@ class _LinearProgressState extends State<LinearProgress>
   }
 
   @override
-  void didUpdateWidget(LinearProgress oldWidget) {
+  void didUpdateWidget(CustomLinearProgress oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (widget.value != oldWidget.value) {
       final double beginValue = _animation.value;

@@ -1,4 +1,4 @@
-library custom_progress_indicators;
+library library_flutter_custom_progress_indicator;
 
 import 'package:flutter/material.dart';
 import 'src/circular_progress.dart';
@@ -13,11 +13,6 @@ class CustomProgressIndicator extends StatelessWidget {
   const CustomProgressIndicator._(this._indicator, {super.key});
 
   /// Creates a circular progress indicator.
-  ///
-  /// [showPercentage] displays the percentage text in the center if [value] is not null.
-  /// [movingWidget] an optional widget (like an icon) that follows the progress.
-  /// [orbiting] if true, the [movingWidget] will orbit along the circular path.
-  /// [showSuccessBurst] if true, triggers a ripple/particle effect when [value] reaches 1.0.
   factory CustomProgressIndicator.circular({
     Key? key,
     double? value,
@@ -33,7 +28,7 @@ class CustomProgressIndicator extends StatelessWidget {
     bool showSuccessBurst = false,
   }) {
     return CustomProgressIndicator._(
-      CircularProgress(
+      CustomCircularProgress(
         key: key,
         value: value,
         backgroundColor: backgroundColor,
@@ -52,9 +47,6 @@ class CustomProgressIndicator extends StatelessWidget {
   }
 
   /// Creates a linear progress indicator with optional gradient and border radius.
-  ///
-  /// [movingWidget] an optional widget (like an icon) that follows the progress.
-  /// [showSuccessBurst] if true, triggers a ripple/particle effect when [value] reaches 1.0.
   factory CustomProgressIndicator.linear({
     Key? key,
     double? value,
@@ -69,7 +61,7 @@ class CustomProgressIndicator extends StatelessWidget {
     bool showSuccessBurst = false,
   }) {
     return CustomProgressIndicator._(
-      LinearProgress(
+      CustomLinearProgress(
         key: key,
         value: value,
         backgroundColor: backgroundColor,
@@ -96,7 +88,7 @@ class CustomProgressIndicator extends StatelessWidget {
     bool showSuccessBurst = false,
   }) {
     return CustomProgressIndicator._(
-      LinearProgress(
+      CustomLinearProgress(
         key: key,
         value: value,
         backgroundColor: backgroundColor,
@@ -112,9 +104,4 @@ class CustomProgressIndicator extends StatelessWidget {
   Widget build(BuildContext context) {
     return _indicator;
   }
-}
-
-class Calculator {
-  /// Returns [value] plus 1.
-  int addOne(int value) => value + 1;
 }
